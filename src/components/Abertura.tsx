@@ -13,8 +13,8 @@ type Props = {
 }
 
 export default function Abertura({
-  linhas = ['Implantes e clareamento', 'em Taguatinga Norte'],
-  apoio = 'Clínica Vitalize Consulta, com o Dr. André Matos e o Dr. Thiago Santana.',
+  linhas = ['Odontologia, estética', 'e saúde em Taguatinga'],
+  apoio = 'Clínica Vitalize Consulta. Cinco profissionais e um plano de cuidado para você.',
   foto = {
     src: url('media/abertura/consultorio-1280.jpg'),
     srcSet: [768, 1280, 1920].map((w) => `${url(`media/abertura/consultorio-${w}.webp`)} ${w}w`).join(', '),

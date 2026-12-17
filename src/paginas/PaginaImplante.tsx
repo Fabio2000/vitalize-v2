@@ -26,7 +26,7 @@ export default function PaginaImplante() {
       <main id="conteudo">
         <Abertura
           linhas={['Implante dentário', 'em Taguatinga Norte']}
-          apoio="Com o Dr. Thiago Santana. Role para ver, passo a passo, como o implante substitui o dente."
+          apoio="Com o Dr. Thiago Santana e o Dr. Dennys Matheus. Role para ver, passo a passo, como o implante substitui o dente."
           foto={{
             src: url('media/implante/implante-final.jpg'),
             alt: 'Ilustração de um implante com pilar e coroa de cerâmica no osso',
@@ -38,7 +38,7 @@ export default function PaginaImplante() {
           secundario={{ href: '#implante', rotulo: 'Ver como é feito' }}
         />
         <Implante mensagem={MENSAGEM} pular="#equipe" />
-        <Equipe so="Dr. Thiago Santana" titulo="Quem faz o implante" />
+        <Equipe soDentistas titulo="Quem faz o implante" />
         <Visite />
         <Agende mensagem={MENSAGEM} />
       </main>

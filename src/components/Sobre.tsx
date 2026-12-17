@@ -3,7 +3,7 @@ import { gsap, prefersReducedMotion } from '../lib/scroll'
 import './Sobre.css'
 import { url } from '../lib/base'
 
-const FRASE = 'A Vitalize abriu em 2025, em Taguatinga Norte, para cuidar de pessoas, não só de dentes'
+const FRASE = 'Na Vitalize, dentistas, estética e médico trabalham juntos para enxergar você por inteiro'
 
 export default function Sobre() {
   const raiz = useRef<HTMLElement>(null)
@@ -33,8 +33,8 @@ export default function Sobre() {
       </p>
       <figure className="sobre__figura">
         <img
-          src={url('media/images/equipe.jpeg')}
-          alt="Dr. Thiago Santana e Dr. André Matos no consultório"
+          src={url('media/equipe/equipe.webp')}
+          alt="Equipe da Vitalize Consulta reunida na clínica"
           loading="lazy"
         />
       </figure>

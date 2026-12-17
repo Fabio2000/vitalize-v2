@@ -26,12 +26,12 @@ export default function PaginaClareamento() {
       <main id="conteudo">
         <Abertura
           linhas={['Clareamento dental', 'em Taguatinga Norte']}
-          apoio="Com o Dr. André Matos. Arraste a linha logo abaixo para comparar antes e depois."
+          apoio="Com o Dr. Thiago Santana e o Dr. Dennys Matheus. Arraste a linha logo abaixo para comparar antes e depois."
           mensagem={MENSAGEM}
           secundario={{ href: '#clareamento', rotulo: 'Comparar antes e depois' }}
         />
         <Clareamento mensagem={MENSAGEM} />
-        <Equipe so="Dr. André Matos" titulo="Quem faz o clareamento" />
+        <Equipe soDentistas titulo="Quem faz o clareamento" />
         <Visite />
         <Agende mensagem={MENSAGEM} />
       </main>

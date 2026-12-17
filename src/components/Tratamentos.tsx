@@ -1,10 +1,29 @@
 import './Secoes.css'
 import { url } from '../lib/base'
 
-const ITENS = [
-  { nome: 'Implantes', texto: 'Para substituir dentes que não podem ser recuperados.', quem: 'Dr. Thiago Santana', pagina: url('implante/') },
-  { nome: 'Próteses', texto: 'Coroas, pontes e próteses para dentes perdidos ou desgastados.', quem: 'Dr. André Matos', pagina: '' },
-  { nome: 'Estética', texto: 'Clareamento e ajustes de forma e cor dos dentes.', quem: 'Dr. André Matos', pagina: url('clareamento/') },
+// Áreas e serviços conforme vitalizeconsulta.com.br (site oficial)
+const AREAS = [
+  {
+    nome: 'Odontologia',
+    texto: 'Avaliação, limpeza, clareamento, facetas e lentes, implantes, ortodontia, restaurações e cirurgia bucomaxilofacial.',
+    quem: 'Dr. Thiago Santana e Dr. Dennys Matheus',
+    links: [
+      { href: url('implante/'), rotulo: 'Como é feito um implante' },
+      { href: url('clareamento/'), rotulo: 'Clareamento' },
+    ],
+  },
+  {
+    nome: 'Estética',
+    texto: 'Injetáveis, preenchimento, bioestimuladores, saúde capilar, protocolos faciais e corporais, laser e peelings.',
+    quem: 'Dra. Amanda Putencio e Dra. Gleiciane Morais',
+    links: [],
+  },
+  {
+    nome: 'Saúde médica',
+    texto: 'Consulta com retorno, acompanhamento metabólico, bioimpedância e estratégia individualizada.',
+    quem: 'Dr. André Teixeira',
+    links: [],
+  },
 ]
 
 export default function Tratamentos() {
@@ -12,16 +31,24 @@ export default function Tratamentos() {
     <section id="tratamentos" className="secao escuro tratamentos">
       <h2 className="titulo secao__titulo revelar">Tratamentos</h2>
       <ul className="tratamentos__lista">
-        {ITENS.map((i) => (
-          <li key={i.nome} className="tratamentos__item revelar">
-            <h3 className="titulo tratamentos__nome">
-              {i.pagina ? <a href={i.pagina}>{i.nome}</a> : i.nome}
-            </h3>
-            <p>{i.texto}</p>
-            <p className="nota">{i.quem}</p>
+        {AREAS.map((a) => (
+          <li key={a.nome} className="tratamentos__item revelar">
+            <h3 className="titulo tratamentos__nome">{a.nome}</h3>
+            <div>
+              <p>{a.texto}</p>
+              {a.links.length > 0 && (
+                <p className="tratamentos__links">
+                  {a.links.map((l) => (
+                    <a key={l.href} className="link" href={l.href}>{l.rotulo}</a>
+                  ))}
+                </p>
+              )}
+            </div>
+            <p className="nota">{a.quem}</p>
           </li>
         ))}
       </ul>
+      <p className="nota tratamentos__aviso revelar">Cada tratamento é indicado depois de uma avaliação individual.</p>
     </section>
   )
 }

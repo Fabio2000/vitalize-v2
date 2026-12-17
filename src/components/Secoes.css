@@ -49,3 +49,14 @@
 .equipe__grade--um { grid-template-columns: minmax(0, 520px); }
 .tratamentos__nome a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--medio) var(--curva); }
 .tratamentos__nome a:hover { background-size: 100% 1px; }
+
+/* Equipe com cinco profissionais: grade de três colunas, sem deslocamento */
+.equipe__grade--muitos { grid-template-columns: repeat(3, 1fr); }
+.equipe__grade--muitos .equipe__pessoa:nth-child(2) { margin-top: 0; }
+.equipe__grade--muitos .equipe__nome { font-size: var(--t-3); font-weight: 500; letter-spacing: 0; }
+@media (max-width: 980px) { .equipe__grade--muitos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .equipe__grade--muitos { grid-template-columns: 1fr; } }
+
+.tratamentos__links { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-3); margin-top: var(--e-2); }
+.tratamentos__links .link { font-size: var(--t-2); }
+.tratamentos__aviso { margin-top: var(--e-4); }
