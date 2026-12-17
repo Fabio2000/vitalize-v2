@@ -1,0 +1,54 @@
+.implante { position: relative; height: 520vh; }
+.implante__palco {
+  position: sticky; top: 0; overflow: hidden;
+  height: 100vh; height: 100svh;
+}
+.implante__poster, .implante__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.implante__poster { object-fit: cover; object-position: 42% 55%; }
+.implante__sombra {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(13, 15, 19, 0.7) 0%, rgba(13, 15, 19, 0) 26%),
+    linear-gradient(0deg, rgba(13, 15, 19, 0.92) 0%, rgba(13, 15, 19, 0) 34%);
+}
+
+.implante__topo {
+  position: absolute; top: 96px; left: var(--margem); right: var(--margem);
+  display: flex; justify-content: space-between; align-items: start; gap: var(--e-3);
+  transition: opacity var(--medio) var(--curva), transform var(--medio) var(--curva);
+}
+.implante__topo--fora { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+.implante__titulo { font-size: var(--t-4); max-width: 12em; }
+.implante__pular { font-size: var(--t-1); margin-top: 8px; white-space: nowrap; }
+
+.implante__legenda {
+  position: absolute; left: var(--margem); bottom: 112px; max-width: 34ch;
+  display: grid; gap: var(--e-3); justify-items: start;
+}
+.implante__texto { font-size: var(--t-3); line-height: 1.4; animation: legenda var(--medio) var(--curva) both; }
+@keyframes legenda { from { opacity: 0; transform: translateY(8px); } }
+
+.implante__capitulos {
+  position: absolute; left: var(--margem); right: var(--margem); bottom: var(--e-4);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--e-2);
+  list-style: none; font-size: var(--t-1);
+}
+.implante__capitulos li { display: grid; gap: 12px; color: rgba(255, 255, 255, 0.5); transition: color var(--medio) var(--curva); }
+.implante__capitulos li.atual { color: #fff; }
+.implante__barra { position: relative; height: 1px; background: rgba(255, 255, 255, 0.22); }
+.implante__barra::after {
+  content: ''; position: absolute; inset: 0; background: #fff;
+  transform-origin: left; transform: scaleX(var(--cheio, 0));
+}
+.implante__carga { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--ouro); transform-origin: left; transition: transform var(--medio) var(--curva); }
+.implante__aviso { position: absolute; right: var(--margem); bottom: 112px; max-width: 26ch; text-align: right; }
+
+@media (max-width: 760px) {
+  .implante__topo { top: 84px; flex-direction: column; gap: var(--e-1); }
+  .implante__legenda { bottom: 128px; right: var(--margem); }
+  .implante__aviso { right: auto; left: var(--margem); bottom: 88px; text-align: left; max-width: none; }
+  .implante__capitulos { gap: var(--e-1); font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .implante__texto { animation: none; }
+}

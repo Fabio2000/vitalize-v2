@@ -1,0 +1,51 @@
+.secao { padding: var(--e-6) var(--margem); }
+.secao__titulo { font-size: var(--t-6); padding-bottom: var(--e-4); border-bottom: 1px solid var(--linha); }
+.escuro .secao__titulo { border-color: var(--linha-escura); }
+
+/* Tratamentos: lista em linhas, sem cartões */
+.tratamentos__lista { list-style: none; }
+.tratamentos__item {
+  display: grid; grid-template-columns: 5fr 5fr 2fr; gap: var(--e-3); align-items: baseline;
+  padding: var(--e-4) 0; border-bottom: 1px solid var(--linha-escura);
+  font-size: var(--t-3); line-height: 1.4;
+}
+.tratamentos__nome { font-size: var(--t-4); }
+.tratamentos__item .nota { text-align: right; }
+
+/* Equipe */
+.equipe__grade { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-4); margin-top: var(--e-5); }
+.equipe__pessoa img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: 4px; filter: grayscale(1) contrast(1.05); }
+.equipe__nome { font-size: var(--t-4); font-weight: 400; letter-spacing: -0.02em; margin: var(--e-3) 0 4px; }
+.equipe__pessoa p { font-size: var(--t-3); }
+.equipe__pessoa .nota { font-size: var(--t-1); margin-top: 4px; }
+.equipe__pessoa:nth-child(2) { margin-top: var(--e-6); }
+
+/* Onde estamos */
+.visite { padding-top: 0; }
+.visite__dados { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--e-4); margin-top: var(--e-4); }
+.visite__dados dt { margin-bottom: var(--e-1); }
+.visite__dados dd { font-size: var(--t-3); line-height: 1.5; }
+.visite__dados .link { display: inline-block; margin-top: var(--e-1); }
+
+/* Agende + rodapé */
+.agende { padding-bottom: var(--e-4); }
+.agende__titulo { font-size: var(--t-6); max-width: 9em; }
+.agende__apoio { font-size: var(--t-3); color: var(--suave-escuro); margin-top: var(--e-3); }
+.agende__acoes { display: flex; gap: var(--e-2); flex-wrap: wrap; margin-top: var(--e-4); }
+.rodape {
+  display: flex; align-items: center; gap: var(--e-2);
+  margin-top: var(--e-6); padding-top: var(--e-3); border-top: 1px solid var(--linha-escura);
+}
+.rodape img { width: 40px; height: 40px; object-fit: contain; }
+
+@media (max-width: 760px) {
+  .tratamentos__item { grid-template-columns: 1fr; gap: var(--e-1); }
+  .tratamentos__item .nota { text-align: left; }
+  .equipe__grade { grid-template-columns: 1fr; }
+  .equipe__pessoa:nth-child(2) { margin-top: 0; }
+  .visite__dados { grid-template-columns: 1fr; }
+}
+
+.equipe__grade--um { grid-template-columns: minmax(0, 520px); }
+.tratamentos__nome a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--medio) var(--curva); }
+.tratamentos__nome a:hover { background-size: 100% 1px; }

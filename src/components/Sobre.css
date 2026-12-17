@@ -1,0 +1,16 @@
+.sobre {
+  padding: var(--e-6) var(--margem);
+  display: grid; gap: var(--e-5);
+  grid-template-columns: repeat(12, 1fr);
+}
+.sobre__frase {
+  grid-column: 2 / span 9;
+  font-size: var(--t-5);
+}
+.sobre__figura { grid-column: 7 / -1; }
+.sobre__figura img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; filter: grayscale(0.2); }
+
+@media (max-width: 760px) {
+  .sobre { grid-template-columns: 1fr; }
+  .sobre__frase, .sobre__figura { grid-column: 1; }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+*.tsbuildinfo
+*.blend1
+
+# ferramentas locais (skills instaladas e saídas delas)
+.agents/
+.claude/
+.taste-skill/
+
+# documentos internos: ficam só no computador, não no repositório público
+docs/
+DESIGN-IS-*/
+skills-lock.json
