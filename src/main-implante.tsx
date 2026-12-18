@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './styles/font.css'
+import './site/fontes'
 import './styles/global.css'
 import PaginaImplante from './paginas/PaginaImplante'
 

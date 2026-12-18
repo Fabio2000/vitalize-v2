@@ -1,40 +1,23 @@
-import { useSmoothScroll, useReveal } from '../lib/scroll'
-import Cabecalho from '../components/Cabecalho'
-import Abertura from '../components/Abertura'
-import Clareamento from '../components/Clareamento'
-import Equipe from '../components/Equipe'
-import Visite from '../components/Visite'
-import Agende from '../components/Agende'
+import Moldura from '../site/Moldura'
+import Tons from '../site/Tons'
+import { AberturaArea, Equipe } from '../site/Secoes'
 import { url } from '../lib/base'
 
 const MENSAGEM = 'Olá! Vi o site e quero agendar uma avaliação para clareamento.'
 
-const LINKS = [
-  { href: '#clareamento', rotulo: 'Antes e depois' },
-  { href: '#equipe', rotulo: 'Quem atende' },
-  { href: '#visite', rotulo: 'Onde estamos' },
-  { href: url('implante/'), rotulo: 'Implante' },
-]
-
+/** Página de destino dos anúncios de clareamento. */
 export default function PaginaClareamento() {
-  useSmoothScroll()
-  useReveal()
   return (
-    <>
-      <a className="botao pular" href="#conteudo">Pular para o conteúdo</a>
-      <Cabecalho links={LINKS} mensagem={MENSAGEM} inicio={url('')} />
-      <main id="conteudo">
-        <Abertura
-          linhas={['Clareamento dental', 'em Taguatinga Norte']}
-          apoio="Com o Dr. Thiago Santana e o Dr. Dennys Matheus. Arraste a linha logo abaixo para comparar antes e depois."
-          mensagem={MENSAGEM}
-          secundario={{ href: '#clareamento', rotulo: 'Comparar antes e depois' }}
-        />
-        <Clareamento mensagem={MENSAGEM} />
-        <Equipe soDentistas titulo="Quem faz o clareamento" />
-        <Visite />
-        <Agende mensagem={MENSAGEM} />
-      </main>
-    </>
+    <Moldura atual="odontologia" mensagem={MENSAGEM}>
+      <AberturaArea
+        id="odontologia"
+        titulo="Clareamento dental"
+        apoio="Na avaliação, o dentista confere a saúde dos dentes e da gengiva e indica o tipo de clareamento para o seu caso."
+        foto={url('media/servicos/proc-03.webp')}
+        mensagem={MENSAGEM}
+      />
+      <Tons />
+      <Equipe areas={['odontologia']} titulo="Quem faz o clareamento" />
+    </Moldura>
   )
 }

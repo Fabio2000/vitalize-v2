@@ -1,0 +1,31 @@
+.pele { height: 420vh; height: 420svh; position: relative; background: #0b141b; color: #fff; }
+.pele__palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.pele__poster, .pele__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pele__sombra {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 20, 27, 0.94) 0%, rgba(11, 20, 27, 0.7) 30%, rgba(11, 20, 27, 0) 58%),
+    linear-gradient(0deg, rgba(11, 20, 27, 0.9) 0%, rgba(11, 20, 27, 0) 34%);
+}
+.pele__rotulo {
+  position: absolute; top: 96px; left: var(--margem);
+  font-size: var(--t-1); font-weight: 600; letter-spacing: 0.04em; color: var(--ouro);
+}
+.pele__legenda {
+  position: absolute; left: var(--margem); bottom: 132px; max-width: 30rem;
+  display: grid; gap: var(--e-2); justify-items: start;
+}
+.pele__titulo { font-size: var(--t-5); animation: entrar var(--medio) var(--curva) both; }
+.pele__texto { font-size: var(--t-3); color: var(--suave-escuro); animation: entrar var(--medio) var(--curva) 60ms both; }
+.pele__aviso { position: absolute; right: var(--margem); bottom: var(--e-3); color: var(--suave-escuro); }
+.pele__carga { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--ouro); transform-origin: left; }
+
+@media (max-width: 760px) {
+  .pele__poster { display: none; }
+  .pele__sombra { background: linear-gradient(0deg, rgba(11, 20, 27, 1) 0%, rgba(11, 20, 27, 0.85) 40%, rgba(11, 20, 27, 0) 62%); }
+  .pele__legenda { bottom: 140px; right: var(--margem); }
+  .pele__titulo { font-size: var(--t-4); }
+  .pele__aviso { left: var(--margem); right: auto; bottom: 92px; }
+  .capitulos { bottom: 116px; }
+  .pele__legenda { bottom: 160px; }
+}

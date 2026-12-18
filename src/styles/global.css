@@ -1,96 +1,119 @@
-/* Sistema visual: uma família (Public Sans), dois fundos (tinta e papel), um acento (ouro da marca). */
+/*
+ * Sistema visual da Vitalize Consulta, a partir do mini site aprovado pelo cliente:
+ * azul-marinho, creme e um acento dourado; Cormorant Garamond nos títulos e Archivo no texto.
+ * Acento usado com parcimônia: ação principal, número de destaque e a linha de progresso.
+ */
 :root {
-  --tinta: #0d0f13;
-  --tinta-2: #171a20;
-  --papel: #f2f1ed;
-  --texto: #121418;
-  --suave: #5d636c;          /* 5,6:1 sobre o papel */
-  --suave-escuro: #a3a9b2;   /* 7,7:1 sobre a tinta */
-  --linha: rgba(18, 20, 24, 0.14);
-  --linha-escura: rgba(255, 255, 255, 0.16);
-  --ouro: #d4af37;
+  --tinta: #122130;          /* fundo escuro principal */
+  --tinta-2: #16283a;        /* azul-marinho da marca */
+  --tinta-3: #22374c;        /* superfície elevada no escuro */
+  --papel: #f7f2e9;          /* creme */
+  --papel-2: #fbf9f4;        /* superfície elevada no claro */
+  --texto: #1c2733;          /* 13,6:1 sobre o creme */
+  --suave: #5f6b78;          /* 4,9:1 sobre o creme */
+  --suave-escuro: #a9b4c0;   /* 7,8:1 sobre a tinta */
+  --linha: rgba(28, 39, 51, 0.12);
+  --linha-escura: rgba(255, 255, 255, 0.12);
+  --ouro: #c9a45c;           /* 6,4:1 com o azul-marinho */
+  --ouro-texto: #8a6a2f;     /* dourado para texto sobre o creme, 4,5:1 */
 
-  /* tipos: 6 tamanhos */
+  --serifa: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Archivo', system-ui, sans-serif;
+
+  /* tipos */
   --t-1: 0.8125rem;
   --t-2: 1rem;
-  --t-3: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
-  --t-4: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
-  --t-5: clamp(2.25rem, 1.4rem + 4vw, 5.25rem);
-  --t-6: clamp(2.75rem, 1rem + 8vw, 9.5rem);
+  --t-3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --t-4: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  --t-5: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
+  --t-6: clamp(3rem, 1.6rem + 6vw, 7.5rem);
 
-  /* espaço: escala de 8 */
+  /* espaço: grade de 4 */
   --e-1: 8px;
   --e-2: 16px;
   --e-3: 24px;
   --e-4: 40px;
   --e-5: 64px;
-  --e-6: clamp(96px, 14vw, 200px);
+  --e-6: clamp(96px, 12vw, 160px);
   --margem: clamp(20px, 4vw, 64px);
+  --largura: 1240px;
 
   /* movimento: uma curva, três durações */
   --curva: cubic-bezier(0.22, 1, 0.36, 1);
   --rapido: 160ms;
   --medio: 320ms;
+  --lento: 640ms;
 
-  /* raio: controles 8, fotos 4 */
-  --raio: 8px;
+  --raio: 10px;
+  --raio-foto: 16px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+[id] { scroll-margin-top: 88px; }
+a, button, input { touch-action: manipulation; }
 body {
-  font-family: 'Public Sans', system-ui, sans-serif;
+  font-family: var(--sans);
   font-size: var(--t-2);
   line-height: 1.55;
   color: var(--texto);
   background: var(--papel);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
-img { max-width: 100%; display: block; }
+img, video, canvas { display: block; max-width: 100%; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
 :focus-visible { outline: 2px solid var(--ouro); outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--ouro); color: var(--tinta); }
 
 .escuro { background: var(--tinta); color: #fff; }
 .escuro .nota { color: var(--suave-escuro); }
 
 .titulo {
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  line-height: 1.02;
+  font-family: var(--serifa);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 .nota { font-size: var(--t-1); color: var(--suave); }
+.apoio { font-size: var(--t-3); line-height: 1.5; color: var(--suave); max-width: 36rem; text-wrap: pretty; }
+.escuro .apoio { color: var(--suave-escuro); }
 
-/* Botões: sólido (ação principal) e contorno */
+.conteiner { width: 100%; max-width: var(--largura); margin-inline: auto; }
+
+/* Botões: dourado (ação principal), contorno (secundária) */
 .botao {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--e-1);
   min-height: 48px; padding: 0 var(--e-3);
   border-radius: var(--raio);
-  font-size: var(--t-2); font-weight: 500; text-decoration: none; white-space: nowrap;
+  font-size: var(--t-2); font-weight: 600; text-decoration: none; white-space: nowrap;
   background: var(--ouro); color: var(--tinta);
-  transition: transform var(--rapido) var(--curva), background-color var(--rapido) var(--curva);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform var(--rapido) var(--curva), background-color var(--rapido) var(--curva), color var(--rapido) var(--curva);
 }
-.botao:hover { background: #e2bf4b; }
+.botao:hover { background: #d6b46f; }
 .botao:active { transform: scale(0.98); }
+.botao svg { width: 18px; height: 18px; flex: none; }
 .botao--contorno { background: transparent; color: currentColor; box-shadow: inset 0 0 0 1px currentColor; }
 .botao--contorno:hover { background: rgba(255, 255, 255, 0.08); }
+.botao--escuro { background: var(--tinta-2); color: #fff; box-shadow: none; }
+.botao--escuro:hover { background: var(--tinta-3); }
 
 .link {
   font-size: var(--t-2); font-weight: 500; text-decoration: none;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   padding-bottom: 2px;
+  transition: background-size var(--medio) var(--curva);
 }
-.link:hover { background-size: 0 1px; background-position: 100% 100%; transition: background-size var(--medio) var(--curva); }
+.link:hover { background-size: 0 1px; background-position: 100% 100%; }
 
 .revelar { opacity: 0; transform: translateY(12px); }
 
 @media (prefers-reduced-motion: reduce) {
   .revelar { opacity: 1; transform: none; }
-  .botao { transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 .sr-only {

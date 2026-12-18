@@ -1,0 +1,40 @@
+.fachada { height: 280vh; height: 280svh; position: relative; }
+.fachada__palco {
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center; gap: var(--e-5);
+  padding: 96px var(--margem) var(--e-4);
+  max-width: var(--largura); margin-inline: auto;
+}
+.fachada__janela {
+  position: relative; justify-self: center;
+  height: min(78svh, 760px); aspect-ratio: 9 / 16;
+  border-radius: var(--raio-foto); overflow: hidden;
+  background: var(--tinta-2);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+}
+.fachada__poster, .fachada__canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fachada__texto { position: relative; grid-column: 1; grid-row: 1; padding-left: var(--e-4); }
+.fachada__passos { list-style: none; display: grid; }
+.fachada__passos li {
+  grid-area: 1 / 1; display: grid; gap: var(--e-2); justify-items: start;
+  opacity: 0; transform: translateY(12px); visibility: hidden;
+  transition: opacity var(--medio) var(--curva), transform var(--medio) var(--curva), visibility 0s linear var(--medio);
+}
+.fachada__passos li.atual { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+.fachada__titulo { font-size: var(--t-5); }
+.fachada__apoio { font-size: var(--t-3); color: var(--suave-escuro); max-width: 26rem; }
+.fachada__trilha { position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--linha-escura); }
+.fachada__trilha span { position: absolute; inset: 0; background: var(--ouro); transform-origin: top; }
+.fachada__janela { grid-column: 2; grid-row: 1; }
+
+@media (max-width: 760px) {
+  .fachada__palco { grid-template-columns: 1fr; padding: 0; gap: 0; }
+  .fachada__janela { grid-column: 1; height: 100%; width: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+  .fachada__janela::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(18, 33, 48, 0.96) 0%, rgba(18, 33, 48, 0.6) 38%, rgba(18, 33, 48, 0) 62%);
+  }
+  .fachada__texto { grid-column: 1; align-self: end; z-index: 1; padding: 0 var(--margem) 96px; }
+  .fachada__trilha { display: none; }
+}
